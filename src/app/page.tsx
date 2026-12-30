@@ -22,9 +22,9 @@ export default function Home() {
   return (
     <main className="min-h-screen relative">
       {/* ── Preloader ── */}
-      <AnimatePresence mode="wait">
+      {/* <AnimatePresence mode="wait">
         {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
-      </AnimatePresence>
+      </AnimatePresence> */}
 
       {/* ── Page content ── */}
       <div className="relative z-10">

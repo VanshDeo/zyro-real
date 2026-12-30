@@ -299,7 +299,7 @@ export default function Hero() {
                         {/* Registration Timer */}
                         <Reveal delay={0.7} direction="up">
                             <div className="mt-2 sm:mt-0 relative z-20 flex flex-col items-center justify-center gap-4">
-                                {/* Prominent Extension / Judging overlay */}
+                                {/* Prominent Extension / Judging overlay (commented out)
                                 <div className="w-full sm:w-[480px] max-w-[760px] bg-gradient-to-r from-[#052018] to-[#002c1a] border border-[#00E08F]/25 ring-1 ring-[#00E08F]/8 rounded-2xl p-5 backdrop-blur-md text-sm text-white/95 shadow-[0_10px_30px_rgba(0,224,143,0.08)] transform-gpu transition-all duration-300 hover:scale-[1.01]">
                                     <div className="flex items-start gap-3">
                                         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#00E08F]/10 flex items-center justify-center">
@@ -316,6 +316,7 @@ export default function Hero() {
                                         </div>
                                     </div>
                                 </div>
+                                */}
 
                                 {/* Time & label below overlay */}
                                 <div className="w-full flex justify-center mt-3">
@@ -328,26 +329,13 @@ export default function Hero() {
                         <div className="flex flex-col items-center w-full z-20 mt-3 sm:mt-4 md:mt-2 mb-4 md:mb-8 pb-2 md:pb-0">
                             <Reveal delay={0.8} direction="up">
                                 <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 justify-center items-center w-full">
-                                    {/* View Results Button */}
-                                    <a
-                                        href="/leaderboard#teams"
-                                        className="relative group cursor-pointer w-full max-w-[260px] sm:max-w-none sm:w-52 md:w-64 block"
-                                        style={{ filter: 'drop-shadow(0 0 5px rgba(0, 224, 143, 0.2))' }}
-                                    >
-                                        <div
-                                            className="p-[1px] bg-[#00E08F] transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(0,224,143,0.5)]"
-                                            style={{ clipPath: 'polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)' }}
-                                        >
-                                            <div
-                                                className="relative flex items-center justify-center px-6 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 bg-black/80 backdrop-blur-md transition-colors duration-300 group-hover:bg-[#00E08F]/20"
-                                                style={{ clipPath: 'polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)' }}
-                                            >
-                                                <span className="text-[#00E08F] font-bold text-xs sm:text-sm md:text-base tracking-widest uppercase group-hover:text-black transition-colors font-accent whitespace-nowrap">
-                                                    View Results
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </a>
+                                    {/* Apply with Devfolio Button (same as navbar) */}
+                                    <div
+                                        className="apply-button"
+                                        data-hackathon-slug="zyro27"
+                                        data-button-theme="dark"
+                                        style={{ height: '44px', width: '312px' }}
+                                    />
 
                                     {/* Download Brochure Button */}
                                     <BrochureDownloadButton />
