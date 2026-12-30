@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Orbitron, Space_Grotesk, JetBrains_Mono, Syne, Exo_2, Ubuntu_Mono, Geist } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -83,6 +84,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <body suppressHydrationWarning className={`${syne.variable} ${exo2.variable} ${spaceGrotesk.variable} ${ubuntuMono.variable} ${jetbrainsMono.variable} ${harmond.variable} ${centrion.variable} antialiased`}>
         {children}
+        <Script
+          src="https://apply.devfolio.co/v2/sdk.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

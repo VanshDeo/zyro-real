@@ -4,6 +4,9 @@ export interface Partner {
     id: number;
     sponsor: string;
     url: string;
+    alt?: string;
+    href?: string;
+    hoverUrl?: string;
 }
 
 //
@@ -32,6 +35,14 @@ export const COMMUNITY: Partner[] = [
 //
 
 export const SPONSORS: Partner[] = [
+    {
+        id: 0,
+        sponsor: 'Devfolio',
+        alt: 'DEVFOLIO LOGO',
+        url: '/devfolio-white.svg',
+        hoverUrl: '/devfolio-colored.svg',
+        href: 'https://devfolio.co/',
+    },
     { id: 1, sponsor: 'Ascent', url: '/images/sponsor/Ascent.jpg' },
     { id: 2, sponsor: 'Circuitician', url: '/images/sponsor/Circuitician.png' },
     { id: 3, sponsor: 'CodeGeeks', url: '/images/sponsor/codegeeks.jpg' },

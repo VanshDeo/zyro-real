@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useEffect, useState, FC, ReactNode, SVGProps } from 'react';
 import { Reveal } from './AdvancedAnimations';
 import Image from 'next/image';
-import { COMMUNITY, SPONSORS } from '@/lib/partnersData';
+import { COMMUNITY, SPONSORS, type Partner } from '@/lib/partnersData';
 
 // Inline utility to merge tailwind classes cleanly without needing external dependencies like 'clsx'
 function cn(...inputs: (string | undefined | null | false)[]) {
@@ -78,7 +78,7 @@ export const SmartGridLayout = ({
   items,
 }: {
   className?: string;
-  items: any[];
+  items: Partner[];
 }) => {
   const [columns, setColumns] = useState(5); // Default desktop
 
@@ -112,36 +112,72 @@ export const SmartGridLayout = ({
         className
       )}
     >
-      {layout.map(({ item, colSpan }, i) => (
-        <div
-          key={item.id}
-          className={cn(
-            "group relative flex items-center justify-center p-4",
-            "bg-white/[0.015] backdrop-blur-xl border border-white/5 overflow-hidden rounded-xl",
-            "hover:bg-[#00E08F]/[0.03] transition-all duration-500 ease-in-out",
-            "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:shadow-[inset_0_1px_0_rgba(0,224,143,0.3),_0_8px_32px_rgba(0,0,0,0.4)]",
-            spanClasses[colSpan] || 'col-span-1'
-          )}
-        >
-          {/* Soft glowing ambient light inside the card on hover */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(circle_at_center,rgba(0,224,143,0.1),transparent_75%)] pointer-events-none" />
-          
-          <div className="absolute inset-0 z-0 flex items-center justify-center p-3 sm:p-4 lg:p-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out">
-             <Image
-                 src={item.url}
-                 alt={item.sponsor}
-                 fill
-                 sizes="(max-width: 640px) 150px, 250px"
-                 className="object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] group-hover:drop-shadow-[0_0_30px_rgba(0,224,143,0.4)] transition-all duration-700"
-             />
+      {layout.map(({ item, colSpan }) => {
+        const cardContent = (
+          <>
+            {/* Soft glowing ambient light inside the card on hover */}
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[radial-gradient(circle_at_center,rgba(0,224,143,0.1),transparent_75%)] pointer-events-none" />
+            
+            <div className="absolute inset-0 z-0 flex items-center justify-center p-3 sm:p-4 lg:p-6 opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out">
+              {item.hoverUrl ? (
+                <>
+                  <Image
+                    src={item.url}
+                    alt={item.alt || item.sponsor}
+                    fill
+                    sizes="(max-width: 640px) 150px, 250px"
+                    className="object-contain p-3 sm:p-4 lg:p-6 opacity-100 group-hover:opacity-0 transition-opacity duration-500 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
+                  />
+                  <Image
+                    src={item.hoverUrl}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 640px) 150px, 250px"
+                    className="object-contain p-3 sm:p-4 lg:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 drop-shadow-[0_0_30px_rgba(0,224,143,0.4)]"
+                  />
+                </>
+              ) : (
+                <Image
+                  src={item.url}
+                  alt={item.alt || item.sponsor}
+                  fill
+                  sizes="(max-width: 640px) 150px, 250px"
+                  className="object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] group-hover:drop-shadow-[0_0_30px_rgba(0,224,143,0.4)] transition-all duration-700"
+                />
+              )}
+            </div>
+
+            {/* Top glowing edge line that expands on hover */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px bg-gradient-to-r from-transparent via-[#00E08F] to-transparent w-0 group-hover:w-[80%] transition-all duration-700 ease-out opacity-0 group-hover:opacity-100" />
+          </>
+        );
+
+        const cardClasses = cn(
+          "group relative flex items-center justify-center p-4",
+          "bg-white/[0.015] backdrop-blur-xl border border-white/5 overflow-hidden rounded-xl",
+          "hover:bg-[#00E08F]/[0.03] transition-all duration-500 ease-in-out",
+          "shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:shadow-[inset_0_1px_0_rgba(0,224,143,0.3),_0_8px_32px_rgba(0,0,0,0.4)]",
+          spanClasses[colSpan] || 'col-span-1'
+        );
+
+        return item.href ? (
+          <a
+            key={item.id}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.sponsor}
+            className={cardClasses}
+          >
+            {cardContent}
+          </a>
+        ) : (
+          <div key={item.id} className={cardClasses}>
+            {cardContent}
           </div>
-
-          {/* Top glowing edge line that expands on hover */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 h-px bg-gradient-to-r from-transparent via-[#00E08F] to-transparent w-0 group-hover:w-[80%] transition-all duration-700 ease-out opacity-0 group-hover:opacity-100" />
-          
-
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };
@@ -167,7 +203,7 @@ function SectionLabel({ text }: { text: string }) {
 }
 
 /* ── Partner Bento Integration ────────────────────────────────── */
-function DynamicBentoLayout({ items }: { items: { id: number; sponsor: string; url: string }[] }) {
+function DynamicBentoLayout({ items }: { items: Partner[] }) {
     return (
         <Reveal direction="up" delay={0.1}>
             <SmartGridLayout items={items} />
