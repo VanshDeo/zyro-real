@@ -27,26 +27,26 @@ export default function LeaderboardPage() {
   const [loading, setLoading] = useState(true);
   const [active, setActive]   = useState<Tab>('partners');
 
-  useEffect(() => {
-    fetch('/api/leaderboard')
-      .then(r => r.json())
-      .then((json: User[]) => {
-        if (Array.isArray(json)) {
-          setData({
-            partners:    json.filter(u => u.role.toLowerCase() === 'partner'),
-            evangelists: json.filter(u => u.role.toLowerCase() === 'evangelist'),
-          });
-        }
-      })
-      .catch(e => console.error('Leaderboard fetch failed', e))
-      .finally(() => setLoading(false));
-  }, []);
+  // useEffect(() => {
+  //   fetch('/api/leaderboard')
+  //     .then(r => r.json())
+  //     .then((json: User[]) => {
+  //       if (Array.isArray(json)) {
+  //         setData({
+  //           partners:    json.filter(u => u.role.toLowerCase() === 'partner'),
+  //           evangelists: json.filter(u => u.role.toLowerCase() === 'evangelist'
+  //         ),
+  //         });
+  //       }
+  //     })
+  //     .catch(e => console.error('Leaderboard fetch failed', e))
+  //     .finally(() => setLoading(false));
+  // }, []);
 
   // Auto-switch to teams tab when navigating via #teams hash
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#teams') {
       setActive('teams');
-      // Small delay so the DOM is painted before scrolling
       setTimeout(() => {
         document.getElementById('teams')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 300);
@@ -58,7 +58,7 @@ export default function LeaderboardPage() {
   return (
     <main className="min-h-screen bg-[#070B0B] selection:bg-[#00E08F] selection:text-black">
       <Header />
-
+    
       {/* Background glows */}
       <div className="fixed inset-0 pointer-events-none -z-0 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2
@@ -182,7 +182,7 @@ export default function LeaderboardPage() {
 
         </div>
       </div>
-
+  
       <Footer />
     </main>
   );

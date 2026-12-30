@@ -66,7 +66,7 @@ export default function Home() {
         </div>
 
         {/* Leaderboard Preview */}
-        <HomeLeaderboardPreview />
+        {/* <HomeLeaderboardPreview /> */}
 
         {/* FAQ */}
         <div id="faq">
