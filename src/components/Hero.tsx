@@ -325,16 +325,29 @@ export default function Hero() {
                         </Reveal>
 
                         {/* Buttons Area */}
-                        <div className="flex flex-col items-center w-full z-20 mt-0 sm:mt-1 md:mt-0 mb-4 md:mb-8 pb-2 md:pb-0">
+                        <div className="flex flex-col items-center w-full z-20 mt-3 sm:mt-4 md:mt-2 mb-4 md:mb-8 pb-2 md:pb-0">
                             <Reveal delay={0.8} direction="up">
                                 <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 justify-center items-center w-full">
-                                    {/* Apply with Devfolio Button */}
-                                    <div
-                                        className="apply-button"
-                                        data-hackathon-slug="zyro27"
-                                        data-button-theme="dark"
-                                        style={{ height: '44px', width: '312px' }}
-                                    />
+                                    {/* View Results Button */}
+                                    <a
+                                        href="/leaderboard#teams"
+                                        className="relative group cursor-pointer w-full max-w-[260px] sm:max-w-none sm:w-52 md:w-64 block"
+                                        style={{ filter: 'drop-shadow(0 0 5px rgba(0, 224, 143, 0.2))' }}
+                                    >
+                                        <div
+                                            className="p-[1px] bg-[#00E08F] transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(0,224,143,0.5)]"
+                                            style={{ clipPath: 'polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)' }}
+                                        >
+                                            <div
+                                                className="relative flex items-center justify-center px-6 py-3 sm:px-8 sm:py-4 md:px-10 md:py-5 bg-black/80 backdrop-blur-md transition-colors duration-300 group-hover:bg-[#00E08F]/20"
+                                                style={{ clipPath: 'polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)' }}
+                                            >
+                                                <span className="text-[#00E08F] font-bold text-xs sm:text-sm md:text-base tracking-widest uppercase group-hover:text-black transition-colors font-accent whitespace-nowrap">
+                                                    View Results
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
 
                                     {/* Download Brochure Button */}
                                     <BrochureDownloadButton />

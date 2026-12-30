@@ -168,29 +168,19 @@ export default function Header() {
               })}
             </ul>
 
-            {/* ── Register CTA (desktop) ── */}
+            {/* ── Apply with Devfolio CTA (desktop) ── */}
             <motion.div
-              className="hidden md:block"
+              className="hidden md:flex items-center shrink-0"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.6 }}
             >
-              <a
-                href="https://www.namespace.world/events/256WHF"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                  relative inline-flex items-center gap-2 px-5 py-2 rounded-full
-                  text-xs font-accent uppercase tracking-widest font-bold text-black
-                  bg-[#00E08F] hover:bg-[#00ff9f] transition-colors duration-200
-                  shadow-[0_0_16px_rgba(0,224,143,0.4)] hover:shadow-[0_0_28px_rgba(0,224,143,0.65)]
-                "
-              >
-                Register Now
-                <svg className="w-3 h-3 -rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 7l-10 10M7 7h10v10" />
-                </svg>
-              </a>
+              <div
+                className="apply-button"
+                data-hackathon-slug="zyro27"
+                data-button-theme="dark"
+                style={{ height: '44px', width: '312px' }}
+              />
             </motion.div>
 
             {/* ── Hamburger (mobile) ── */}
@@ -251,25 +241,14 @@ export default function Header() {
                     })}
                   </ul>
 
-                  {/* Mobile Register CTA */}
-                  <div className="px-4 pb-5 pt-1">
-                    <a
-                      href="https://www.namespace.world/events/256WHF"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setMobileOpen(false)}
-                      className="
-                        flex items-center justify-center gap-2 w-full py-4 rounded-xl
-                        font-accent uppercase tracking-widest text-sm font-bold text-black
-                        bg-[#00E08F] active:bg-[#00c47a] transition-colors duration-200
-                        shadow-[0_0_20px_rgba(0,224,143,0.35)]
-                      "
-                    >
-                      Register Now
-                      <svg className="w-3.5 h-3.5 -rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 7l-10 10M7 7h10v10" />
-                      </svg>
-                    </a>
+                  {/* Mobile Apply with Devfolio CTA */}
+                  <div className="px-2 pb-5 pt-1 flex justify-center">
+                    <div
+                      className="apply-button"
+                      data-hackathon-slug="zyro27"
+                      data-button-theme="dark"
+                      style={{ height: '44px', width: '312px' }}
+                    />
                   </div>
                 </motion.div>
               )}
