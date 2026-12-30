@@ -56,9 +56,9 @@ export default function Home() {
         </div>
 
         {/* Selected Teams */}
-        <div id="selected-teams">
+        {/* <div id="selected-teams">
           <SelectedTeamsSection />
-        </div>
+        </div> */}
 
         {/* Community & Sponsors */}
         <div id="partners">
